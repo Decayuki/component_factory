@@ -1,0 +1,36 @@
+{
+    "name": "Login",
+    "description": "Secure authentication component with email and password.",
+    "keywords": [
+        "login",
+        "auth",
+        "authentication",
+        "email",
+        "password",
+        "form"
+    ],
+    "workflow": [
+        "Step 1: Create 'users' table in Supabase with email, password_hash, and role.",
+        "Step 2: Create API route '/api/auth/login' to handle POST requests.",
+        "Step 3: Validate email and password format on server.",
+        "Step 4: Verify password hash using bcrypt or Argon2.",
+        "Step 5: Generate JWT or session token on success.",
+        "Step 6: Return token to client.",
+        "Step 7: Create React Login form with validation.",
+        "Step 8: Handle API response and store token/redirect."
+    ],
+    "backend_express": "const express = require('express');\nconst router = express.Router();\nconst bcrypt = require('bcrypt');\nconst jwt = require('jsonwebtoken');\n\nrouter.post('/login', async (req, res) => {\n  const { email, password } = req.body;\n  // ... implementation\n});\nmodule.exports = router;",
+    "backend_next_api": "import { NextResponse } from 'next/server';\nimport { supabase } from '@/lib/supabase';\n\nexport async function POST(request) {\n  const { email, password } = await request.json();\n  // ... implementation using Supabase Auth\n  const { data, error } = await supabase.auth.signInWithPassword({ email, password });\n  if (error) return NextResponse.json({ error: error.message }, { status: 401 });\n  return NextResponse.json({ session: data.session });\n}",
+    "frontend_react": "import React, { useState } from 'react';\n\nexport default function LoginForm() {\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n\n  const handleSubmit = async (e) => {\n    e.preventDefault();\n    // ... call API\n  };\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <input type='email' value={email} onChange={e => setEmail(e.target.value)} />\n      <input type='password' value={password} onChange={e => setPassword(e.target.value)} />\n      <button type='submit'>Login</button>\n    </form>\n  );\n}",
+    "frontend_next": "'use client';\nimport { useState } from 'react';\nimport { useRouter } from 'next/navigation';\nimport { Button } from '@/components/ui/button';\nimport { Input } from '@/components/ui/input';\n\nexport default function LoginPage() {\n  const router = useRouter();\n  // ... implementation using ShadCN components\n  return (\n     <div className='flex h-screen items-center justify-center'>\n       {/* ... form */}\n     </div>\n  );\n}",
+    "db_schema_supabase": "-- Create users table (if not using Supabase Auth)\ncreate table users (\n  id uuid primary key default uuid_generate_v4(),\n  email text unique not null,\n  password_hash text not null,\n  created_at timestamp with time zone default now()\n);",
+    "typescript_variants": {
+        "backend_ts": "import { NextRequest, NextResponse } from 'next/server';\n// ... TS implementation",
+        "frontend_ts": "import React, { useState, FormEvent } from 'react';\n// ... TS implementation"
+    },
+    "notes": [
+        "Always use HTTPS.",
+        "Hash passwords before storing (Supabase Auth handles this automatically).",
+        "Implement rate limiting to prevent brute force."
+    ]
+}

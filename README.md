@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AI Component Factory
 
-## Getting Started
+Full-stack application to search, generate, and store reusable code components using AI (OpenAI/Claude).
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Search**: Find existing components by name or keywords.
+- **AI Generation**: Generate new components using ChatGPT or Claude if they don't exist.
+- **Component Library**: View detailed workflows, code variants (React, Next.js, Express, Supabase), and notes.
+- **Admin Dashboard**: Manage components (Create, Delete).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- **Frontend**: Next.js (App Router), React, Tailwind CSS, ShadCN UI.
+- **Backend**: Next.js API Routes.
+- **Database**: Supabase (PostgreSQL).
+- **AI**: OpenAI API, Anthropic API.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup
 
-## Learn More
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Environment Variables**
+   Copy `.env.example` to `.env.local` and fill in your keys:
+   ```bash
+   cp .env.example .env.local
+   ```
+   - `NEXT_PUBLIC_SUPABASE_URL` & `NEXT_PUBLIC_SUPABASE_ANON_KEY`: From your Supabase project.
+   - `SUPABASE_SERVICE_ROLE_KEY`: From Supabase (Project Settings > API). Required for Admin/AI writes.
+   - `OPENAI_API_KEY`: Your OpenAI API Key.
+   - `ANTHROPIC_API_KEY`: Your Anthropic API Key.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Database Setup**
+   - Go to your Supabase SQL Editor.
+   - Run the content of `supabase/schema.sql`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Run Locally**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+5. **Admin Access**
+   - Go to `/admin`.
+   - Login with password `admin` (or configure in `app/admin/login/page.js`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/`: Next.js App Router pages and API routes.
+- `components/`: Reusable UI components (ShadCN).
+- `lib/`: Utilities (Supabase, AI helpers).
+- `supabase/`: Database schema.
